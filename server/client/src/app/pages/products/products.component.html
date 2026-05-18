@@ -1,0 +1,210 @@
+
+<div class="main-products-section">
+
+  <!-- LEFT FILTER SECTION -->
+
+  <div class="filter-section">
+
+    <!-- FILTER TITLE -->
+
+    <div class="filter-card">
+      <h2>Filters</h2>
+    </div>
+
+    <!-- CATEGORIES -->
+
+    <div class="filter-card">
+
+      <h3>Categories</h3>
+
+      <p (click)="showAllProducts()">
+        <input type="checkbox">
+        All
+      </p>
+
+      <p (click)="filterByCategory('Television')">
+        <input type="checkbox">
+        Television
+      </p>
+
+      <p (click)="filterByCategory('Mobile')">
+        <input type="checkbox">
+        Smartphones
+      </p>
+
+      <p (click)="filterByCategory('Accessories')">
+        <input type="checkbox">
+        Accessories
+      </p>
+
+      <p (click)="filterByCategory('Laptop')">
+        <input type="checkbox">
+        Laptops
+      </p>
+
+      <p (click)="filterByCategory('Camera')">
+        <input type="checkbox">
+        Cameras
+      </p>
+
+      <p (click)="filterByCategory('Fashion')">
+        <input type="checkbox">
+        Fashion
+      </p>
+
+    </div>
+
+    <!-- BRANDS -->
+
+    <div class="filter-card">
+
+      <h3>Brands</h3>
+
+      <p (click)="showAllProducts()">
+        <input type="checkbox">
+        All
+      </p>
+
+      <p (click)="filterByBrand('Apple')">
+        <input type="checkbox">
+        <img src="assets/brands/apple.png" alt="">
+        Apple
+      </p>
+
+      <p (click)="filterByBrand('HP')">
+        <input type="checkbox">
+        <img src="assets/brands/hp.png" alt="">
+        HP
+      </p>
+
+      <p (click)="filterByBrand('Canon')">
+        <input type="checkbox">
+        <img src="assets/brands/canon.png" alt="">
+        Canon
+      </p>
+
+      <p (click)="filterByBrand('Nike')">
+        <input type="checkbox">
+        <img src="assets/brands/nike.png" alt="">
+        Nike
+      </p>
+
+    </div>
+
+    <!-- PRICE -->
+
+    <div class="filter-card">
+
+      <h3>Price</h3>
+
+      <input
+        type="range"
+        min="1000"
+        max="100000"
+        (input)="filterByPrice($event)"
+      >
+
+      <p>₹1000 - ₹100000</p>
+
+    </div>
+
+    <!-- RATING -->
+
+    <div class="filter-card">
+
+      <h3>Rating</h3>
+
+      <p>
+        <input type="checkbox">
+        ⭐⭐⭐⭐⭐
+      </p>
+
+      <p>
+        <input type="checkbox">
+        ⭐⭐⭐⭐
+      </p>
+
+      <p>
+        <input type="checkbox">
+        ⭐⭐⭐
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT PRODUCT SECTION -->
+
+  <div class="product-section">
+
+    <!-- TOP BAR -->
+
+    <div class="top-bar">
+
+      <div>
+        <h3>{{ products.length }} Products Found</h3>
+      </div>
+
+      <div class="sort-section">
+
+        <!-- SHOW PRODUCTS -->
+
+        <select (change)="changeDisplayCount($event)">
+
+          <option value="10">Show 10</option>
+
+          <option value="20">Show 20</option>
+
+        </select>
+
+        <!-- SORT PRODUCTS -->
+
+        <select (change)="sortProducts($event)">
+
+          <option>Sort By</option>
+
+          <option value="lowToHigh">
+            Low To High
+          </option>
+
+          <option value="highToLow">
+            High To Low
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    <!-- PRODUCTS -->
+
+    <div class="products-container">
+
+      <div
+        class="product-card"
+        *ngFor="let item of products.slice(0, displayCount)"
+      >
+
+        <img [src]="item.imageUrl" alt="product">
+
+        <h2>{{ item.name }}</h2>
+
+        <p>{{ item.description }}</p>
+
+        <h3>₹ {{ item.price }}</h3>
+
+        <button>Add To Cart</button>
+
+        <button (click)="addToWishlist(item)">
+          ❤️ Wishlist
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+

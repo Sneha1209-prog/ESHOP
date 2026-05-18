@@ -1,0 +1,71 @@
+
+<section class="header">
+
+  <!-- LOGO -->
+
+  <div class="app-icon">
+    <img src="assets/cart.png" alt="">
+  </div>
+
+  <!-- SEARCH -->
+
+  <div class="search-bar">
+
+    <input
+      type="text"
+      placeholder="Search products..."
+      (input)="searchProduct($event)"
+    >
+
+    <span class="search-icon">🔍</span>
+
+  </div>
+
+  <!-- RIGHT ICONS -->
+
+  <div class="header-btn-grp">
+
+    <button mat-icon-button routerLink="/wishlist">
+      <mat-icon>favorite</mat-icon>
+    </button>
+
+    <button mat-icon-button>
+      <mat-icon>shopping_cart</mat-icon>
+    </button>
+
+    <button mat-icon-button>
+      <mat-icon>person</mat-icon>
+    </button>
+
+  </div>
+
+</section>
+
+<!-- BOTTOM NAVBAR -->
+
+<div class="bottom-header">
+
+  <div class="category-menu">
+
+    <button class="cat-btn">
+      ☰ Categories
+    </button>
+
+  </div>
+
+  <div class="nav-links">
+
+    <a routerLink="/">Home</a>
+
+    <a routerLink="/products">Products</a>
+
+    <a routerLink="/wishlist">Wishlist</a>
+
+    <a href="#">About</a>
+
+    <a href="#">Help</a>
+
+  </div>
+
+</div>
+
